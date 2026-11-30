@@ -1,5 +1,5 @@
 {
-    "geode": "$GEODE_VERSION",
+    "geode": "v6.1.0",
     "gd": {
         "android": "2.2091",
         "win": "2.2091",
@@ -16,7 +16,11 @@
             "name": "Extra Jump Keys",
             "description": "Press any of these keys to hold Jump. Defaults: Z, X, C.",
             "type": "keybind",
-            "default": ["Z", "X", "C"],
+            "default": [
+                "Z",
+                "X",
+                "C"
+            ],
             "category": "gameplay"
         }
     }
