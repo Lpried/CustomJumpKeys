@@ -1,0 +1,23 @@
+{
+    "geode": "$GEODE_VERSION",
+    "gd": {
+        "android": "2.2091",
+        "win": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "angel.customjumpkeys",
+    "name": "Custom Jump Keys",
+    "version": "1.0.0",
+    "developer": "Angel",
+    "description": "Use extra configurable keyboard keys to trigger Jump in Geometry Dash.",
+    "settings": {
+        "jump-keys": {
+            "name": "Extra Jump Keys",
+            "description": "Press any of these keys to hold Jump. Defaults: Z, X, C.",
+            "type": "keybind",
+            "default": ["Z", "X", "C"],
+            "category": "gameplay"
+        }
+    }
+}
