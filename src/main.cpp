@@ -21,7 +21,7 @@ namespace {
         heldKeys.clear();
     }
 
-    void updateJumpState() {
+    void updateJumpState(Keybind const& keybind, bool down) {
         auto* layer = PlayLayer::get();
 
         if (!layer) {
@@ -34,12 +34,27 @@ namespace {
             activeLayer = layer;
         }
 
-        const bool shouldBeDown = !heldKeys.empty();
-        if (shouldBeDown == jumpDown)
-            return;
+        if (down) {
+            // Each newly pressed key should create its own jump press.
+            // Release the previous held state first so overlapping keys
+            // can generate a fresh press instead of being merged together.
+            if (heldKeys.insert(keybind).second) {
+                if (jumpDown) {
+                    layer->handleButton(false, 1, false);
+                }
 
-        jumpDown = shouldBeDown;
-        layer->handleButton(shouldBeDown, 1, false);
+                layer->handleButton(true, 1, false);
+                jumpDown = true;
+            }
+        } else {
+            heldKeys.erase(keybind);
+
+            // Keep the jump state held until every configured key is released.
+            if (heldKeys.empty() && jumpDown) {
+                layer->handleButton(false, 1, false);
+                jumpDown = false;
+            }
+        }
     }
 }
 
@@ -50,12 +65,7 @@ $on_game(Loaded) {
             if (repeat)
                 return;
 
-            if (down)
-                heldKeys.insert(keybind);
-            else
-                heldKeys.erase(keybind);
-
-            updateJumpState();
+            updateJumpState(keybind, down);
         }
     );
 
